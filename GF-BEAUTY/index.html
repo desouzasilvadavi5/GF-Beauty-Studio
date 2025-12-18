@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>GF BEAUTY | Studio de Manicure</title>
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #f2b3b3, #e7a2a2, #d9978f, #f0b9b0);
+    overflow: hidden;
+}
+
+/* ===== TELAS ===== */
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+
+    /* 🔥 MAIS VIDA */
+    opacity: 0;
+    transform: translateY(60px) scale(0.94);
+    filter: blur(6px);
+    transition:
+        opacity 0.55s ease,
+        transform 0.55s cubic-bezier(.2,1.4,.4,1),
+        filter 0.55s ease;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* ===== CARD ===== */
+.card {
+    background: #fff3f1;
+    padding: 45px 35px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(191, 123, 105, 0.35);
+    border: 1px solid rgba(191, 123, 105, 0.45);
+
+    /* 🔥 POP + BOUNCE */
+    animation: cardPop 0.65s cubic-bezier(.25,1.6,.4,1);
+}
+
+@keyframes cardPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-6px);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ===== LOGO ===== */
+.logo {
+    font-size: 44px;
+    font-weight: bold;
+    margin-bottom: 14px;
+    background: linear-gradient(45deg, #663b41, #fa939d, #5e2d39);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.logo span {
+    display: block;
+    font-size: 16px;
+    letter-spacing: px;
+}
+
+h1 { color: #9e4b5f; margin-bottom: 10px; }
+p  { color: #7a3e4a; margin-bottom: 18px; font-size: 15px; }
+
+/* ===== INPUT ===== */
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(183, 110, 121, 0.45);
+    background: #fde6e3;
+    color: #7a3e4a;
+    font-size: 15px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+input:focus {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 3px rgba(183,110,121,.25);
+    outline: none;
+}
+
+/* ===== BOTÕES ===== */
+button {
+    width: 100%;
+    background: linear-gradient(45deg, #b76e79, #f3c1c6);
+    color: #7a3e4a;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+    box-shadow: 0 6px 0 rgba(0,0,0,.25);
+}
+
+button:active {
+    transform: translateY(4px) scale(0.97);
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+
+/* ===== SCROLL SCREEN ===== */
+.scroll-screen {
+    overflow-y: auto;
+    display: none;
+    flex-direction: column;
+    height: 100vh;
+    background: #f5f5f5;
+
+    opacity: 0;
+    transform: translateY(60px) scale(.96);
+    filter: blur(6px);
+    transition:
+        opacity 0.55s ease,
+        transform 0.55s ease,
+        filter 0.55s ease;
+}
+
+.scroll-screen.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* ===== HEADER ===== */
+.header-image {
+    width: 100%;
+    height: 290px;
+    background: #efe7e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+
+    animation: headerDrop .6s ease;
+}
+
+@keyframes headerDrop {
+    from {
+        transform: translateY(-80px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.header-image .logo {
+    margin: 0;
+    font-size: 48px;
+}
+
+/* ===== SERVIÇOS ===== */
+.service-list {
+    width: 92%;
+    max-width: 640px;
+    margin: 18px auto 30px auto;
+    background: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+
+    animation: fadeUp .5s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.service-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.service-price {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* ===== BOTÃO RESERVAR ===== */
+.btn-reservar {
+    background-color: #1f8aa5;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 14px;
+    width: auto;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+}
+
+.btn-reservar.pressed {
+    transform: translateY(3px) scale(0.97);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.25);
+}
+
+/* ===== DIAS E HORÁRIOS ===== */
+.dias-semana,
+.horas-semana {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.dias-semana button,
+.horas-semana button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    min-width: 55px;
+    transition:
+        transform .15s ease,
+        background .15s ease;
+}
+
+.dias-semana button:hover,
+.horas-semana button:hover {
+    transform: translateY(-2px);
+}
+
+.dias-semana button.active,
+.horas-semana button.active {
+    background: #2c8ca3;
+    color: #fff;
+    border-color: #2c8ca3;
+    animation: pulse .4s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(.9); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+</style>
+
+<style>
+.dias-semana,
+.horas-semana {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.dias-semana button,
+.horas-semana button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    min-width: 55px;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.dias-semana button.active,
+.horas-semana button.active {
+    background: #2c8ca3;
+    color: #fff;
+    border-color: #2c8ca3;
+}
+
+.dias-semana button.pressed,
+.horas-semana button.pressed {
+    transform: scale(0.92);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<div class="screen active" id="home">
+    <div class="card">
+        <div class="logo">GF<span>BEAUTY</span></div>
+        <p>Studio de Manicure & Beleza</p>
+        <button onclick="goToRegister()">Continuar</button>
+    </div>
+    
+</div> 
+
+
+<div class="screen scroll-screen active" id="success">
+    <div class="header-image">
+        <div class="logo">GF<span>BEAUTY</span></div>
+    </div>
+
+    <div class="service-list">
+        <div class="service-item">
+            <div>Aplicação Gel na Tips</div>
+            <div>
+                <div class="service-price">R$ 55,00</div>
+                <button class="btn-reservar"
+                    onclick="reservarServico(this, 'Aplicação Gel na Tips')">
+                    Reservar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="service-list">
+        <div class="service-item">
+            <div>Manicure Simples</div>
+            <div>
+                <div class="service-price">R$ 12,00</div>
+                <button class="btn-reservar"
+                    onclick="reservarServico(this, 'Manicure Simples')">
+                    Reservar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="service-list">
+        <div class="service-item">
+            <div>Pedicure Simples</div>
+            <div>
+                <div class="service-price">R$ 13,00</div>
+                <button class="btn-reservar"
+                    onclick="reservarServico(this, 'Pedicure Simples')">
+                    Reservar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TELA 4 – AGENDAMENTO -->
+<div class="screen" id="agendamento">
+    <div class="card">
+        <div class="logo">GF<span>BEAUTY</span></div>
+        <h1>Agendamento</h1>
+
+        <p id="servicoEscolhido" style="font-weight:bold; margin-bottom:12px;"></p>
+
+        <!-- DIAS DA SEMANA -->
+        <div class="dias-semana">
+            <button onclick="selecionarDia(this, 'Segunda')">Seg</button>
+            <button onclick="selecionarDia(this, 'Terça')">Ter</button>
+            <button onclick="selecionarDia(this, 'Quarta')">Qua</button>
+            <button onclick="selecionarDia(this, 'Quinta')">Qui</button>
+            <button onclick="selecionarDia(this, 'Sexta')">Sex</button>
+        </div>
+
+        <p id="diaEscolhido" style="font-weight:bold; margin:10px 0;"></p>
+
+        <!-- HORÁRIOS -->
+        <div class="horas-semana">
+            <button onclick="selecionarHora(this,'18:00')">18:00</button>
+            <button onclick="selecionarHora(this,'19:00')">19:00</button>
+            <button onclick="selecionarHora(this,'20:00')">20:00</button>
+            <button onclick="selecionarHora(this,'21:00')">21:00</button>
+        </div>
+
+        <p id="horaEscolhido" style="font-weight:bold; margin:10px 0;"></p>
+
+        <button onclick="confirmarAgendamento()">Confirmar</button>
+
+        <button onclick="voltarParaServicos()" style="margin-top:10px;">
+            Voltar
+        </button>
+    </div>
+</div>
+
+<!-- TELA 5 – AGENDAMENTO CONCLUÍDO -->
+<div class="screen" id="concluido">
+    <div class="card">
+        <div class="logo" style="font-size:64px;margin-bottom:20px;">
+            GF<span>BEAUTY</span>
+        </div>
+
+        <h1 style="margin-bottom:12px;">Agendamento Concluído</h1>
+
+        <p style="font-size:18px;font-weight:bold;margin-bottom:6px;">
+            Entrarem em contato
+        </p>
+
+        <p style="font-size:18px;">
+            <!-- Botão WhatsApp atualizado dinamicamente -->
+            <a id="whatsappLink" href="#" target="_blank" style="text-decoration:none; color:inherit;">
+                📞 Clique aqui para conversar pelo WhatsApp
+            </a>
+        </p>
+    </div>
+</div>
+
+
+<script>
+
+
+// Variáveis globais que podem ser usadas futuramente
+    let nome = "";
+    let sobrenome = "";
+
+    function validateForm() {
+        // Captura os valores digitados pelo usuário
+        nome = document.getElementById("nomeInput").value.trim();
+        sobrenome = document.getElementById("sobrenomeInput").value.trim();
+
+        if (!nome || !sobrenome) {
+            alert("Por favor, preencha nome e sobrenome.");
+            return;
+        }
+
+        // Aqui você pode continuar a navegação para a próxima tela
+        document.getElementById("register").classList.remove("active");
+        document.getElementById("success")?.classList.add("active");
+        document.getElementById("success").style.display = "flex";
+
+        // Agora as variáveis 'nome' e 'sobrenome' estão disponíveis globalmente
+        console.log("Nome:", nome, "Sobrenome:", sobrenome);
+    }
+
+
+    let diaSelecionado = "";
+    let horaSelecionada = "";
+
+    function goToRegister() {
+        document.getElementById("home")?.classList.remove("active");
+        document.getElementById("register")?.classList.add("active");
+    }
+
+    function validateForm() {
+        document.getElementById("register")?.classList.remove("active");
+
+        const success = document.getElementById("success");
+        success.classList.add("active");
+        success.style.display = "flex";
+    }
+
+    function reservarServico(botao, servico) {
+        botao.classList.add("pressed");
+
+        setTimeout(() => {
+            botao.classList.remove("pressed");
+            goToAgendamento(servico);
+        }, 200);
+    }
+
+    function goToAgendamento(servico) {
+        const success = document.getElementById("success");
+        const agendamento = document.getElementById("agendamento");
+
+        success.classList.remove("active");
+        success.style.display = "none";
+
+        agendamento.classList.add("active");
+        agendamento.style.display = "flex";
+
+        document.getElementById("servicoEscolhido").innerText =
+            "Serviço escolhido: " + servico;
+    }
+
+    function selecionarDia(botao, dia) {
+        document
+            .querySelectorAll(".dias-semana button")
+            .forEach(b => b.classList.remove("active"));
+
+        botao.classList.add("active");
+        diaSelecionado = dia;
+
+        document.getElementById("diaEscolhido").innerText =
+            "Dia escolhido: " + dia;
+    }
+
+    function selecionarHora(botao, hora) {
+        document
+            .querySelectorAll(".horas-semana button")
+            .forEach(b => b.classList.remove("active"));
+
+        botao.classList.add("active");
+        horaSelecionada = hora;
+
+        document.getElementById("horaEscolhido").innerText =
+            "Horário escolhido: " + hora;
+    }
+
+    function voltarParaServicos() {
+        const agendamento = document.getElementById("agendamento");
+        const success = document.getElementById("success");
+
+        agendamento.classList.remove("active");
+        agendamento.style.display = "none";
+
+        success.classList.add("active");
+        success.style.display = "flex";
+    }
+
+    function confirmarAgendamento() {
+        if (!diaSelecionado) {
+            alert("Selecione um dia da semana.");
+            return;
+        }
+
+        if (!horaSelecionada) {
+            alert("Selecione um horário.");
+            return;
+        }
+
+        const agendamento = document.getElementById("agendamento");
+        const concluido = document.getElementById("concluido");
+
+        agendamento.classList.remove("active");
+        agendamento.style.display = "none";
+
+        concluido.classList.add("active");
+        concluido.style.display = "flex";
+
+        // Montar mensagem pré pronta
+    const servico = document.getElementById("servicoEscolhido").innerText.replace("Serviço escolhido: ", "");
+    const mensagem = `Olá ,boa noite !, desejo agendar o serviço "${servico}" na GF BEAUTY STUDIO - MANICURE, para o dia ${diaSelecionado} às ${horaSelecionada}.`;
+
+    // Atualizar link do WhatsApp
+    const linkWhats = document.getElementById("whatsappLink");
+    linkWhats.href = `https://wa.me/5581996982475?text=${encodeURIComponent(mensagem)}`;
+    }
+</script>
+
+</body>
+</html>
